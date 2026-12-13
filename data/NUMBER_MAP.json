@@ -1,0 +1,3513 @@
+{
+  "schema": 1,
+  "archive": "original_runs.tar.gz",
+  "aliases": {
+    "P": "original_runs/experiment_v2",
+    "V": "original_runs/checks/verification.json",
+    "E": "original_runs/checks/paper_examples.json"
+  },
+  "tables_and_selectors": [
+    {
+      "section": "Letter Table 1",
+      "cells": [
+        "Measure",
+        "measure key",
+        "Early higher/lower/equal",
+        "Early significant HV/IGD+",
+        "Final higher/lower",
+        "Final significant HV/IGD+",
+        "Significant against normalization"
+      ]
+    },
+    {
+      "section": "Letter Table 1",
+      "cells": [
+        "FLOPs",
+        "hw_flops",
+        "11/0/5",
+        "8/7",
+        "12/4",
+        "0/0",
+        "0"
+      ]
+    },
+    {
+      "section": "Letter Table 1",
+      "cells": [
+        "EML gate evaluations",
+        "eml_calls",
+        "11/0/5",
+        "6/6",
+        "13/3",
+        "0/0",
+        "0"
+      ]
+    },
+    {
+      "section": "Letter Table 1",
+      "cells": [
+        "Run time",
+        "cpu_seconds",
+        "11/0/5",
+        "5/6",
+        "11/5",
+        "0/0",
+        "0"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "Printed quantity",
+        "Archive file and selection / field"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "NSGA-II FLOP ratio 0.83\u20130.93; time ratio 0.79\u20130.94",
+        "`rust/budget_full_350_hw/analysis/cost_ratios.csv`, `alg=nsga2,measure=hw_flops`, full normalization (RXYZ for poslog, RXZ for stab): min/max `hw_flops_ratio_median`, `cpu_seconds_ratio_median`"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "MOEA/D FLOP ratio 0.98\u20131.00; time ratio 0.89\u20130.99",
+        "Same selection with `alg=moead`"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "Equal gate counts, 64m per candidate",
+        "Same rows: `eml_calls_ratio_median=1`; `numerics/src/budget.rs` and `numerics/src/model.rs`"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "Final median HV lower by at most 0.018, and at most 0.001 outside P3",
+        "`rust/budget_full_350_hw/analysis/budget_summary.csv`, `budget_point=final`, measures `hw_flops,eml_calls,cpu_seconds`: pair R0 with full normalization by model/problem/algorithm/measure and maximize R0 `hv_median` minus normalized `hv_median`; exclude P3 for the second bound"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "Early lead in 11/16, lower in 0, tied at zero in 5; final lead in 11\u201313",
+        "`budget_metadata.json: counts[]`, summed as Table 1; `budget_summary.csv: hv_median` supplies the zero values"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "Generation checkpoints 1\u201320, then every 10 through 350",
+        "`numerics/src/run.rs: optimize`; `budget_metadata.json: generations=350`"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "Early/final anchors 10 and 200",
+        "`budget_metadata.json: early_generation,final_generation`"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "Hardware weights 0.758, 22.86; 48 runs; R\u00b2=0.991",
+        "`rust/perf_check_20261213_130221/perf.csv`, response `hw_fp_ops`, predictors `sw_flops-sw_elem_calls,sw_elem_calls`; `rust/budget_full_350_hw/hardware_fit.txt`; `budget_metadata.json: hw_flop_weights`"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "100 or 91 individuals, 20 neighbors, 21 seeds, 64 samples, two algorithms, 16 settings",
+        "`numerics/src/optim.rs`, `numerics/src/model.rs`; `budget_metadata.json: seeds`; same experimental definitions as Online Resource 1 below"
+      ]
+    },
+    {
+      "section": "Letter Figure 1 and cost statements",
+      "cells": [
+        "HV reference 1.1, empty HV 0, significance p<0.05",
+        "`numerics/src/metrics.rs: indicators`; `numerics/src/budget_analysis.rs`; `budget_comparisons.csv: p_holm`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Printed number or expression",
+        "Producing file / field or check"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "`y1=3+4 log 2 \u2248 5.7726`",
+        "V: `Example 1 output 1`; E: `example1.outputs[0]`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "`y2=16 exp(3) \u2248 321.3686`",
+        "V: `Example 1 output 2`; E: `example1.outputs[1]`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "`y3=log(4+4 log 2) \u2248 1.9129`",
+        "V: `Example 1 output 3`; E: `example1.outputs[2]`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Initial log arguments `2,1,4+4 log 2`",
+        "E: `example1.log_arguments`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "`m=3`, `o=2`, `h=1`, `18` original coordinates, `13` normalized coordinates, `5` independent directions",
+        "E: `example_dimensions` (`original=6m`, `normalized=3m+2o`, `symmetry_directions=2m-o+h`)"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Separate `X1(log 2)`: `a1=3/2`, `c1=log 2`, unchanged `y1\u22485.7726`",
+        "E: `separate_transformations.X1_log2.parameters[0]` and `.outputs`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Separate `Y1(log 2)`: `f1=4`, `y1=3+8 log 2`, `c2=-4 log 2`, `f3=1-4 log 2`; unchanged exposed outputs",
+        "E: `separate_transformations.Y1_log2.parameters` and `.outputs`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Separate `Z1(2)`: `(a1,d1)=(6,8)`, `y1=6+8 log 2`, `b2=e3=1/2`; unchanged exposed outputs",
+        "E: `separate_transformations.Z1_2.parameters` and `.outputs`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Example 2 step 1: `t=0`, `a1=3`, `c1=0`",
+        "E: `example2.step1.parameters`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Step 2: `t=-log 2`, `exp(t)=1/2`, `(e1,f1)=(0,1)`, `c2=4 log 2`, `f3=1+4 log 2`, `y1=3`",
+        "E: `example2.step2.parameters` and `.outputs`; `numerics/scripts/paper_examples.py: y` computes the update"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Step 3: `lambda=1/5`, `(a1,d1)=(3/5,4/5)`, `b2=e3=5`, `y1=3/5`",
+        "E: `example2.step3.parameters` and `.outputs`; `numerics/scripts/paper_examples.py: z`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Step 4: `t=-4 log 2`, `a2=16`, `c2=0`",
+        "E: `example2.step4.parameters`; `numerics/scripts/paper_examples.py: x`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Step 5: `t=0`, `a3=c3=0`",
+        "E: `example2.step5.parameters`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "All 32 entries of the eight-parameter table (initial / step 2 / step 3 / step 4)",
+        "E: `example1.parameters`, `example2.step2.parameters`, `.step3.parameters`, `.step4.parameters`, at slots `a1=[0][0]`, `d1=[0][3]`, `f1=[0][5]`, `a2=[1][0]`, `b2=[1][1]`, `c2=[1][2]`, `e3=[2][4]`, `f3=[2][5]`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Final eight values `3/5,4/5,1,16,5,0,5,1+4 log 2`",
+        "V: `Example 2 a1`, `Example 2 d1`, `Example 2 f1`, `Example 2 a2`, `Example 2 b2`, `Example 2 c2`, `Example 2 e3`, `Example 2 f3`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Other `10` parameters: `b1=c1=e1=d2=e2=a3=b3=c3=0`, `f2=d3=1`; `8` changed parameters",
+        "E: `example2.step5.parameters`, `example_dimensions.unchanged_parameters`, `.changed_parameters`"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Final unit lengths: `0\u00b2+1\u00b2=1`, `(3/5)\u00b2+(4/5)\u00b2=(9+16)/25=1`; final log arguments `1,1,4+4 log 2`",
+        "E: `example2.step5.parameters[0]` and `.log_arguments`; substitute the recorded pairs"
+      ]
+    },
+    {
+      "section": "Examples 1 and 2, and the numerical transformation illustrations",
+      "cells": [
+        "Final exposed values `321.3686`, `1.9129`",
+        "E: `example2.step5.outputs[1:3]`, compared with the initial outputs by `paper_examples.py`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 1",
+      "cells": [
+        "Table 1 row",
+        "Formula",
+        "Printed value",
+        "Producing field"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 1",
+      "cells": [
+        "None",
+        "`6m`",
+        "42",
+        "V: `dimension table`, index 0; E: `table1.none`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 1",
+      "cells": [
+        "X",
+        "`5m`",
+        "35",
+        "V: index 1; E: `table1.X`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 1",
+      "cells": [
+        "Y,Z",
+        "`4m+2o`",
+        "30",
+        "V: index 2; E: `table1.YZ`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 1",
+      "cells": [
+        "X,Z",
+        "`4m+o`",
+        "29",
+        "V: index 3; E: `table1.XZ`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 1",
+      "cells": [
+        "X,Y",
+        "`4m+o`",
+        "29",
+        "V: index 3; E: `table1.XY`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 1",
+      "cells": [
+        "X,Y,Z",
+        "`3m+2o`",
+        "23",
+        "V: index 4; E: `table1.XYZ`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Printed number",
+        "Producing check / file field"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`phi(-1/10)=9701/10000`, `phi(1/10)=9901/10000`",
+        "E: `section7.endpoint_losses`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Average `9801/10000`, midpoint loss `1`",
+        "V: `Section 7 algebra nonconvexity_average`; E: `section7.midpoint_average`, `.midpoint_loss`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`y_hat=-2073/2048`",
+        "V: `Bernstein 1 \"1/1000000\" candidate_y`; `original_runs/bernstein_bounds/bound_normalized_1e-6.json: candidate_y`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Lift `(-2073/4096,2)`",
+        "V: `Bernstein 1 \"1/1000000\" candidate_aq`; same bound: `candidate_aq`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Lower `-103715923169/1030792151040`",
+        "V: `Section 7 algebra paper_lower`; same bound: `lower`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Upper `-8850396451483/87960930222080`",
+        "V: `Section 7 algebra paper_upper`; same bound: `upper`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`r0=2073/2048`",
+        "V: `Section 7 algebra r`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`g=-5887699/10737418240`",
+        "V: `Section 7 algebra g`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`phi(-r0)-g\u00b2/4-lower=352014005283397/1383505805528216371200 > 0`",
+        "V: `Section 7 algebra algebraic_lower_minus_paper_lower`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Coefficients in the displayed sum-of-squares expansion and the expansion in `t=x-r0`",
+        "V: `Section 7 algebra coefficient_identity_verified`, `lhs_power_coefficients`, `rhs_power_coefficients`; `numerics/src/bernstein.rs: algebra` reconstructs the degree-4 polynomial"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Factor bound `3r0\u00b2-3 > 0`",
+        "V: `Section 7 algebra minimum_factor_for_x_nonnegative` gives `309075/4194304`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Gap `17395363/52776558133248 < 1/10^6`",
+        "V: `Section 7 algebra paper_gap`, `gap_strictly_less_than_1e_minus_6`; normalized bound: `gap`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Degree `4`, tensor degree `(4,4)`, `5` and `25` coefficients per bound evaluation",
+        "E: `section7.coefficient_counts`; bound `leaves[].coefficients` has 5 entries (normalized) or a 5\u00d75 array (tensor)"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`1+2n` evaluations, `1+n` terminal regions after `n` splits",
+        "Bound fields `evaluations`, `terminal_regions`, with `n=len(history)`; verified by `numerics/src/bernstein.rs: verify_bound`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Three tolerances `10^-2,10^-4,10^-6`",
+        "`numerics/NUMBER_CHECKS.json: bernstein[].epsilon`, bound `epsilon`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "Target / field",
+        "Original, 2D",
+        "Normalized, 1D",
+        "Files and exact check names"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`10^-2`, evaluations",
+        "81",
+        "11",
+        "`bound_tensor_normalized_corners-center_1e-2.json` / `bound_normalized_1e-2.json`: `evaluations`; V: `Bernstein 2 \"1/100\" evaluations` / `Bernstein 1 \"1/100\" evaluations`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`10^-4`, evaluations",
+        "845",
+        "21",
+        "Corresponding `1e-4` files: `evaluations`; V: `Bernstein 2 \"1/10000\" evaluations` / `Bernstein 1 \"1/10000\" evaluations`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`10^-6`, evaluations",
+        "8249",
+        "27",
+        "Corresponding `1e-6` files: `evaluations`; V: `Bernstein 2 \"1/1000000\" evaluations` / `Bernstein 1 \"1/1000000\" evaluations`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, exact examples and Table 2",
+      "cells": [
+        "`10^-6`, terminal cover",
+        "4125 rectangles",
+        "14 intervals",
+        "Corresponding `1e-6` files: `terminal_regions`; V: `Bernstein 2 \"1/1000000\" terminal_regions` / `Bernstein 1 \"1/1000000\" terminal_regions`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Printed configuration or count",
+        "File and field / computation"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Three graphs: A has `m=3,o=1`; B has `m=7,o=1`, four levels; B\u2032 has `m=7,o=2`, exposed gates 4 and 7; all listed operand pairs",
+        "`original_runs/original_python/experiment/src/graphs.py: A, B_EDGES, B, B2`; code indices are zero-based and `-1` means input x"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Four problems, two logarithms, two algorithms: `8` instances and `16` settings",
+        "`original_runs/original_python/experiment/src/problems.py: PROBLEMS`; distinct `(model,problem)` and `(model,problem,alg)` tuples in `P/summary.csv`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`64` equally spaced samples in `[0.5,2.5]`; targets `sqrt(x)`, `1/(1+x\u00b2)`, `sin(2x)`",
+        "`original_runs/original_python/experiment/src/model.py: X`; `src/problems.py: TARGETS, PROBLEMS`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Stabilization `10^-6`, overflow objective `10^6`",
+        "`original_runs/original_python/experiment/src/model.py: evaluate_theta` (literal `1e-6`) and `BAD_OBJECTIVE`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Coordinate windows `[-3,3]`, angle windows `[-pi,pi]`; dimensions `6m,5m,4m+o,3m+2o`; offsets `c=0` and unit hidden pairs",
+        "`original_runs/original_python/experiment/src/representations.py: Representation`; `P/summary.csv: dimension`; same dimensions in `P/per_run.csv`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "pymoo `0.6.2`, population `100` (P1\u2013P3) / `91` (P4), `91` weight vectors, `20` MOEA/D neighbors",
+        "Raw NPZ `metadata.pymoo`, `.population`; `original_runs/original_python/experiment/src/run_one.py: run_one` uses Das\u2013Dennis partitions 99 / 12; `numerics/src/optim.rs: directions, neighbors` explicitly implements the directions and 20 neighbors"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`200` generations, `20,000` / `18,200` evaluations",
+        "`P/per_run.csv: generations,n_eval`; raw NPZ metadata has the same fields"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`21` seeds and `21\u00d721=441` pairs; ties count `1/2`",
+        "`P/summary.csv: n`; `P/analysis_metadata.json: seeds` is 0\u201320; `P/comparisons.csv: n_normalized,n_baseline`; `original_runs/original_python/experiment/src/metrics.py` computes oriented A12"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "MOEA/D infeasibility penalty `10^6(1+max(g,0))` and positivity convention",
+        "`original_runs/original_python/experiment/src/problems.py: EMLProblem._evaluate`; `src/model.py` uses the smallest positive float for strict positivity"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "HV reference `1.1`, clipping `[0,1.1]`; empty-front HV `0`, IGD+ `infinity`",
+        "`original_runs/original_python/experiment/src/metrics.py: indicators`; `P/references/{model}_{problem}.csv: f1,f2[,f3]`; corresponding `.npz: ideal,nadir,scale,F,normalized`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Holm families `48` poslog / `32` stab hypotheses, two-sided tests, significance `p<0.05`",
+        "Count `P/comparisons.csv` rows by `model` including every normalized representation and both metrics; `p_raw,p_holm`; the full-normalization subset has 32 rows"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`1176` runs, `16` worker processes, `593` seconds",
+        "`P/run_all.log`, final JSON record (final record): `submitted=completed=1176`, `workers=16`, `elapsed_seconds=593.4018872890156`; `P/analysis_metadata.json: runs=1176`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "After `10` generations, `1000` evaluations (`910` on P4)",
+        "`P/curves/{model}_{problem}_{alg}.csv`, rows `generation=10`: `evaluations,evaluations_min,evaluations_max`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Early HV higher in `13/16`, lower in `0/16`, tied in `3/16`, all ties on P3 with both medians `0`",
+        "Select `generation=10` in all 16 curve CSVs and compare full-normalization `hv_median` with R0; ties are poslog/P3/nsga2, poslog/P3/moead, stab/P3/moead; `original_runs/checks/comparison.json: python.early,python.settings`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Final median HV higher in `14/16`, lower in `1/16`, equal in `1/16`",
+        "`P/summary.csv: hv_median`, compare full normalization to R0 by `(model,problem,alg)` at full precision; lower is stab/P4/nsga2, tie is poslog/P3/moead; `original_runs/checks/comparison.json: python.final`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "HV `A12>0.5` in `11/16`; IGD+ in `12/16`",
+        "`P/comparisons.csv: a12_better`, full-normalization rows, separately by `metric=hv` / `igd_plus`; `original_runs/checks/comparison.json: python.a12_above_half`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "HV A12 range `0.46\u20130.67` (NSGA-II), `0.49\u20130.87` (MOEA/D)",
+        "Min/max `P/comparisons.csv: a12_better` over full-normalization HV rows by `alg`; unrounded `[0.4557823129251701,0.6689342403628118]`, `[0.4875283446712018,0.8673469387755102]`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`2` Holm-significant comparisons, both favoring normalization",
+        "Full-normalization rows with `p_holm<0.05` in `P/comparisons.csv`; both `poslog,P2,moead,RXYZ`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Significant HV: `A12=0.87,p=0.0023`; IGD+: `A12=0.85,p=0.0057`",
+        "Same rows: `a12_better,p_holm`; HV `0.8673469387755102,0.002271932496968006`; IGD+ `0.846938775510204,0.005742655592443052`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "poslog/MOEA/D/P2 without feasible point: `5/21` R0, `1/21` RXYZ; P4 `1/21`, `2/21`",
+        "Filter `P/per_run.csv` by those keys, count `feasible_final=0`; P3 feasibility in Table 3 is `18/21` and `20/21`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "poslog/MOEA/D/P3: most HVs `0`; median IGD+ `6.44` versus `1.36`",
+        "`P/per_run.csv: hv` has 16/21 zeros for R0 and 13/21 for RXYZ; `P/summary.csv`, `(poslog,P3,moead,R0/RXYZ): igd_plus_median=6.43509549727197 / 1.3625611550634753` (full stored precision is authoritative)"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "X only: HV `A12>0.5` in `7/16`, versus `11/16` for full normalization",
+        "`P/comparisons.csv`, `rep=RX,metric=hv`, count `a12_better>0.5`; `original_runs/checks/comparison.json: python.rx_hv_a12_above_half`"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "Curve under `P/curves/`",
+        "R0, printed",
+        "RXYZ, printed"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`poslog_P2_nsga2.csv`",
+        "0.09",
+        "0.93"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`poslog_P2_moead.csv`",
+        "0",
+        "0.97"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`poslog_P4_nsga2.csv`",
+        "0.25",
+        "0.81"
+      ]
+    },
+    {
+      "section": "Online Resource 1, experimental design and printed text",
+      "cells": [
+        "`poslog_P4_moead.csv`",
+        "0",
+        "0.90"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "Model",
+        "Problem",
+        "Algorithm",
+        "Norm. rep",
+        "HV orig.",
+        "HV norm.",
+        "HV A12",
+        "IGD+ orig.",
+        "IGD+ norm.",
+        "IGD+ A12",
+        "Feasible % orig./norm."
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P1",
+        "NSGA-II",
+        "RXYZ",
+        "1.03785",
+        "1.03786",
+        "0.474",
+        "0.0030",
+        "0.0031",
+        "0.481",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P1",
+        "MOEA/D",
+        "RXYZ",
+        "1.0370",
+        "1.0376",
+        "0.748",
+        "0.0024",
+        "0.0020",
+        "0.719",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P2",
+        "NSGA-II",
+        "RXYZ",
+        "1.0372",
+        "1.0374",
+        "0.669",
+        "0.0033",
+        "0.0032",
+        "0.605",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P2",
+        "MOEA/D",
+        "RXYZ",
+        "1.0351",
+        "1.0370",
+        "0.867*",
+        "0.0027",
+        "0.0021",
+        "0.847*",
+        "76/95"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P3",
+        "NSGA-II",
+        "RXYZ",
+        "0.8305",
+        "1.0594",
+        "0.655",
+        "0.3022",
+        "0.0963",
+        "0.667",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P3",
+        "MOEA/D",
+        "RXYZ",
+        "0.0000",
+        "0.0000",
+        "0.574",
+        "6.4351",
+        "1.3626",
+        "0.628",
+        "86/95"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P4",
+        "NSGA-II",
+        "RXYZ",
+        "1.0803",
+        "1.0810",
+        "0.621",
+        "0.01055",
+        "0.01057",
+        "0.501",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "poslog",
+        "P4",
+        "MOEA/D",
+        "RXYZ",
+        "1.0759",
+        "1.0797",
+        "0.646",
+        "0.0112",
+        "0.0103",
+        "0.637",
+        "95/90"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P1",
+        "NSGA-II",
+        "RXZ",
+        "1.0377",
+        "1.0378",
+        "0.456",
+        "0.00303",
+        "0.00300",
+        "0.449",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P1",
+        "MOEA/D",
+        "RXZ",
+        "1.0368",
+        "1.0372",
+        "0.655",
+        "0.0021",
+        "0.0020",
+        "0.644",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P2",
+        "NSGA-II",
+        "RXZ",
+        "1.0384",
+        "1.0385",
+        "0.612",
+        "0.00312",
+        "0.00314",
+        "0.492",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P2",
+        "MOEA/D",
+        "RXZ",
+        "1.0377",
+        "1.0380",
+        "0.594",
+        "0.0022",
+        "0.0020",
+        "0.667",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P3",
+        "NSGA-II",
+        "RXZ",
+        "1.1997",
+        "1.2011",
+        "0.463",
+        "0.0064",
+        "0.0054",
+        "0.494",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P3",
+        "MOEA/D",
+        "RXZ",
+        "1.1353",
+        "1.1650",
+        "0.512",
+        "0.0589",
+        "0.0349",
+        "0.512",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P4",
+        "NSGA-II",
+        "RXZ",
+        "1.0821",
+        "1.0812",
+        "0.456",
+        "0.0113",
+        "0.0112",
+        "0.501",
+        "100/100"
+      ]
+    },
+    {
+      "section": "Online Resource 1, Table 3: every printed cell",
+      "cells": [
+        "stab",
+        "P4",
+        "MOEA/D",
+        "RXZ",
+        "1.0811",
+        "1.0815",
+        "0.488",
+        "0.0098",
+        "0.0094",
+        "0.617",
+        "100/100"
+      ]
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.03785",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.03786",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.474",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0030",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0031",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.481",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0370",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0376",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.748",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0024",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0020",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.719",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0372",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0374",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.669",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0033",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0032",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.605",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0351",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0370",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.867*",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0027",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0021",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.847*",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "76",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "95",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.8305",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0594",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.655",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.3022",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0963",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.667",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0000",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0000",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.574",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "6.4351",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.3626",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.628",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "86",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "95",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0803",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0810",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.621",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.01055",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.01057",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.501",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0759",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0797",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.646",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0112",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0103",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.637",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "95",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "90",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "poslog",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXYZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0377",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0378",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.456",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.00303",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.00300",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.449",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0368",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0372",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.655",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0021",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0020",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.644",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P1",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0384",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0385",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.612",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.00312",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.00314",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.492",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0377",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0380",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.594",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0022",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0020",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.667",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P2",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.1997",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.2011",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.463",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0064",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0054",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.494",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.1353",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.1650",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.512",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0589",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0349",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.512",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P3",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0821",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0812",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.456",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0113",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0112",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.501",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "nsga2",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0811",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "1.0815",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.488",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "hv_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0098",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.0094",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_median",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3",
+      "printed": "0.617",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "igd_plus_a12_better",
+      "format": "manuscript precision; * means corresponding p_holm < 0.05"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "R0"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Online Resource 1",
+      "location": "Table 3 feasibility",
+      "printed": "100",
+      "file": "original_runs/experiment_v2/summary.csv",
+      "select": {
+        "model": "stab",
+        "problem": "P4",
+        "alg": "moead",
+        "rep": "RXZ"
+      },
+      "field": "feasible_run_fraction",
+      "transform": "round(100*value)"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 16,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].settings",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 11,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_higher",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_lower",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 5,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_equal",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 8,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 7,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].igd_plus_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "early"
+      },
+      "field": "counts[].igd_plus_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 16,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].settings",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 12,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_higher",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 4,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_lower",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_equal",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].igd_plus_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "hw_flops",
+        "budget_point": "final"
+      },
+      "field": "counts[].igd_plus_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 16,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].settings",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 11,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_higher",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_lower",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 5,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_equal",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 6,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 6,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].igd_plus_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "early"
+      },
+      "field": "counts[].igd_plus_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 16,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].settings",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 13,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_higher",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 3,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_lower",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_equal",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].igd_plus_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "eml_calls",
+        "budget_point": "final"
+      },
+      "field": "counts[].igd_plus_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 16,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].settings",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 11,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_higher",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_lower",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 5,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_equal",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 5,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].hv_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 6,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].igd_plus_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "early"
+      },
+      "field": "counts[].igd_plus_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 16,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].settings",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 11,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_higher",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 5,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_lower",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_equal",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].hv_significant_worse",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].igd_plus_significant_better",
+      "transform": "sum the two logarithm rows"
+    },
+    {
+      "document": "Letter",
+      "location": "Table 1",
+      "printed": 0,
+      "file": "original_runs/rust/budget_full_350_hw/analysis/budget_metadata.json",
+      "select": {
+        "measure": "cpu_seconds",
+        "budget_point": "final"
+      },
+      "field": "counts[].igd_plus_significant_worse",
+      "transform": "sum the two logarithm rows"
+    }
+  ],
+  "mathematical_constants": [
+    {
+      "printed": [
+        "6m",
+        "2m-o+h",
+        "4m+o-h",
+        "3m+2o",
+        "4m+o",
+        "m+h",
+        "5m-h",
+        "|S|o",
+        "m>=1",
+        "r>=1"
+      ],
+      "file": "original_runs/checks/paper_examples.json",
+      "field": "example_dimensions, table1",
+      "definition": "Parameter count, symmetry dimension, rank and manifold dimension formulas; general statements are mapped in lean/CLAIM_MAP.md."
+    },
+    {
+      "printed": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "12",
+        "13",
+        "16",
+        "18",
+        "25",
+        "30",
+        "35",
+        "42"
+      ],
+      "file": "original_runs/checks/paper_examples.json",
+      "field": "example1,example2,separate_transformations,example_dimensions,table1,section7",
+      "definition": "All coordinates, step indices, powers, divisors and intermediate values of the worked examples."
+    },
+    {
+      "printed": [
+        "[-1,1]",
+        "[1,2]",
+        "[-2,2]",
+        "(y-1)^2",
+        "(y+1)^2",
+        "(y/2,2)",
+        "0",
+        "4",
+        "9",
+        "-3/4",
+        "3/4",
+        "1/10",
+        "4r0(r0^2-1)-1/10",
+        "g^2/4"
+      ],
+      "file": "original_runs/checks/paper_examples.json",
+      "field": "section7",
+      "definition": "Exact scalar and biobjective definitions, lift, front endpoints and sum-of-squares identity; coefficients also occur in verification.json."
+    },
+    {
+      "printed": [
+        "[1,2]",
+        "[0,log 2]",
+        "[1,4]",
+        "(y,0)",
+        "(2,log(y/2))",
+        "((y-1)^2,(y-4)^2)",
+        "2<y<=4"
+      ],
+      "file": "original_runs/checks/analytic_constants.json",
+      "field": "box_image",
+      "definition": "Output image and feasible lifts in the parameter-constraint example."
+    },
+    {
+      "printed": [
+        "log(log(1+exp(z))+c)",
+        "c>0",
+        "z>0",
+        "R^12",
+        "0",
+        "1",
+        "2"
+      ],
+      "file": "original_runs/checks/analytic_constants.json",
+      "field": "stabilized",
+      "definition": "Stabilized-logarithm definition and two-gate counterexample parameters."
+    }
+  ],
+  "document_labels": {
+    "Letter": [
+      "sec:intro",
+      "sec:graphs",
+      "def:graph",
+      "eq:gate",
+      "ex:running",
+      "eq:domain",
+      "eq:problem",
+      "eq:active",
+      "sec:normalization",
+      "eq:X",
+      "eq:Y",
+      "eq:Z",
+      "thm:directions",
+      "eq:rank",
+      "thm:normalization",
+      "eq:manifold",
+      "thm:pareto",
+      "eq:preservation",
+      "sec:experiments",
+      "tab:budgets",
+      "fig:hv",
+      "sec:conclusion"
+    ],
+    "Online Resource 1": [
+      "or:sec:graphs",
+      "or:def:graph",
+      "or:eq:gate",
+      "or:fig:compensation",
+      "or:ex:running",
+      "or:eq:domain",
+      "or:eq:problem",
+      "or:eq:nondominated",
+      "or:eq:active",
+      "or:sec:transformations",
+      "or:eq:X",
+      "or:eq:Y",
+      "or:eq:Z",
+      "or:thm:directions",
+      "or:eq:rank",
+      "or:eq:fields",
+      "or:cor:hessian",
+      "or:eq:hessian",
+      "or:sec:normalization",
+      "or:thm:normalization",
+      "or:eq:manifold",
+      "or:eq:normalizations",
+      "or:ex:normalization",
+      "or:tab:dimensions",
+      "or:sec:pareto",
+      "or:eq:image",
+      "or:thm:pareto",
+      "or:eq:preservation",
+      "or:eq:scalar",
+      "or:cor:archive",
+      "or:prop:transfer",
+      "or:eq:lowergap",
+      "or:eq:constraints",
+      "or:sec:stabilized",
+      "or:eq:stable",
+      "or:eq:stable-active",
+      "or:prop:stable",
+      "or:eq:stablerank",
+      "or:eq:stable-manifold",
+      "or:eq:stablecounter",
+      "or:sec:exact",
+      "or:eq:biobjective",
+      "or:fig:front",
+      "or:prop:front",
+      "or:eq:front",
+      "or:eq:quartic",
+      "or:eq:fractions",
+      "or:prop:quartic",
+      "or:eq:sos",
+      "or:sec:bernstein",
+      "or:eq:bernstein",
+      "or:tab:bounds",
+      "or:sec:experiments",
+      "or:tab:experiment",
+      "or:fig:hv"
+    ]
+  },
+  "comparison": {
+    "file": "original_runs/checks/python_analysis_comparison.json",
+    "numeric_cells": 82720,
+    "text_cells": 6528,
+    "files": 27
+  }
+}

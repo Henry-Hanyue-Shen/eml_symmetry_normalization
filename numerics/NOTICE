@@ -1,0 +1,8 @@
+The Rust optimizer in src/optim.rs and src/run.rs translates the behavior of
+pymoo 0.6.2 by Julian Blank and contributors. Its upstream Apache-2.0 license
+is retained in licenses/pymoo-LICENSE.txt. The translated logic includes SBX,
+polynomial mutation, tournament selection, duplicate elimination, rank and
+crowding survival, MOEA/D, and Das-Dennis directions.
+
+The model, experiment analysis, exact rational procedures and bound schema
+translate the authors' Python programs in data/original_runs.tar.gz.

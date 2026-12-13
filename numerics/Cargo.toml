@@ -1,0 +1,23 @@
+[package]
+name = "eml-symmetry-normalization"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Symmetry normalization of Exp-Minus-Log (EML) computation graphs, with evolutionary search and exact Bernstein bounds"
+
+[dependencies]
+rand = "0.9"
+rand_chacha = "0.9"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+statrs = "0.18"
+libm = "0.2"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
