@@ -1,0 +1,247 @@
+{
+  "tolerance": 1e-12,
+  "bernstein": [
+    {
+      "dimension": 1,
+      "epsilon": "1/100",
+      "evaluations": 11,
+      "terminal_regions": 6,
+      "candidate_y": "-1/1",
+      "candidate_aq": [
+        "-1/2",
+        "2/1"
+      ],
+      "lower": "-17/160",
+      "upper": "-1/10",
+      "gap": "1/160"
+    },
+    {
+      "dimension": 1,
+      "epsilon": "1/10000",
+      "evaluations": 21,
+      "terminal_regions": 11,
+      "candidate_y": "-259/256",
+      "candidate_aq": [
+        "-259/512",
+        "2/1"
+      ],
+      "lower": "-101304689/1006632960",
+      "upper": "-2160714347/21474836480",
+      "gap": "271411/12884901888"
+    },
+    {
+      "dimension": 1,
+      "epsilon": "1/1000000",
+      "evaluations": 27,
+      "terminal_regions": 14,
+      "candidate_y": "-2073/2048",
+      "candidate_aq": [
+        "-2073/4096",
+        "2/1"
+      ],
+      "lower": "-103715923169/1030792151040",
+      "upper": "-8850396451483/87960930222080",
+      "gap": "17395363/52776558133248"
+    },
+    {
+      "dimension": 2,
+      "epsilon": "1/100",
+      "evaluations": 81,
+      "terminal_regions": 41,
+      "candidate_y": "-1037/1024",
+      "candidate_aq": [
+        "-17/32",
+        "61/32"
+      ],
+      "lower": "-3619/32768",
+      "upper": "-553145811499/5497558138880",
+      "gap": "54021635541/5497558138880"
+    },
+    {
+      "dimension": 2,
+      "epsilon": "1/10000",
+      "evaluations": 845,
+      "terminal_regions": 423,
+      "candidate_y": "-16585/16384",
+      "candidate_aq": [
+        "-107/128",
+        "155/128"
+      ],
+      "lower": "-221476094031/2199023255552",
+      "upper": "-7250246071286623/72057594037927936",
+      "gap": "7082577921185/72057594037927936"
+    },
+    {
+      "dimension": 2,
+      "epsilon": "1/1000000",
+      "evaluations": 8249,
+      "terminal_regions": 4125,
+      "candidate_y": "-1061445/1048576",
+      "candidate_aq": [
+        "-919/1024",
+        "1155/1024"
+      ],
+      "lower": "-15205019111757203195769/151115727451828646838272",
+      "upper": "-121638944519319246502031/1208925819614629174706176",
+      "gap": "1208374738379064121/1208925819614629174706176"
+    }
+  ],
+  "dimension_table": {
+    "m": 7,
+    "o": 1,
+    "formulas": [
+      "6m",
+      "5m",
+      "4m+2o",
+      "4m+o",
+      "3m+2o"
+    ],
+    "expected": [
+      42,
+      35,
+      30,
+      29,
+      23
+    ]
+  },
+  "example_input": 0.0,
+  "example_graph": {
+    "edges": [
+      [
+        -1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    "exposed": [
+      1,
+      2
+    ]
+  },
+  "example_parameters": [
+    [
+      3,
+      0,
+      0,
+      4,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ]
+  ],
+  "example1_formulas": [
+    "3+4 log 2",
+    "16 exp(3)",
+    "log(4+4 log 2)"
+  ],
+  "example1_outputs": [
+    5.772588722239782,
+    321.3685907710027,
+    1.9128833952589352
+  ],
+  "example2_parameters": [
+    {
+      "name": "a1",
+      "gate": 0,
+      "slot": 0,
+      "expected": "3/5"
+    },
+    {
+      "name": "d1",
+      "gate": 0,
+      "slot": 3,
+      "expected": "4/5"
+    },
+    {
+      "name": "f1",
+      "gate": 0,
+      "slot": 5,
+      "expected": "1/1"
+    },
+    {
+      "name": "a2",
+      "gate": 1,
+      "slot": 0,
+      "expected": "16/1"
+    },
+    {
+      "name": "b2",
+      "gate": 1,
+      "slot": 1,
+      "expected": "5/1"
+    },
+    {
+      "name": "c2",
+      "gate": 1,
+      "slot": 2,
+      "expected": "0/1"
+    },
+    {
+      "name": "e3",
+      "gate": 2,
+      "slot": 4,
+      "expected": "5/1"
+    },
+    {
+      "name": "f3",
+      "gate": 2,
+      "slot": 5,
+      "expected": 3.772588722239781
+    }
+  ],
+  "algebra": {
+    "equation_26_identity": "phi(-x) - (phi(-r) - g^2/4) equals the stated sum of squares and product",
+    "coefficient_identity_verified": true,
+    "r": "2073/2048",
+    "g": "-5887699/10737418240",
+    "lhs_power_coefficients": [
+      "507570203055289496041/461168601842738790400",
+      "-1/10",
+      "-2/1",
+      "0/1",
+      "1/1"
+    ],
+    "rhs_power_coefficients": [
+      "507570203055289496041/461168601842738790400",
+      "-1/10",
+      "-2/1",
+      "0/1",
+      "1/1"
+    ],
+    "minimum_factor_for_x_nonnegative": "309075/4194304",
+    "algebraic_global_lower": "-46401601212550705641/461168601842738790400",
+    "algebraic_lower_minus_paper_lower": "352014005283397/1383505805528216371200",
+    "paper_lower": "-103715923169/1030792151040",
+    "paper_upper": "-8850396451483/87960930222080",
+    "paper_gap": "17395363/52776558133248",
+    "gap_strictly_less_than_1e_minus_6": true,
+    "nonconvexity_average": "9801/10000",
+    "pareto_front": "For y in [-1,1], (y-1)^2 decreases strictly and (y+1)^2 increases strictly; outside, the nearest endpoint dominates. Every y in [-2,2] lifts to (y/2,2) in K."
+  },
+  "normalization": {
+    "seed": 20261213,
+    "per_graph_model": 200
+  }
+}
