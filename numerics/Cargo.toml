@@ -2,7 +2,7 @@
 name = "eml-symmetry-normalization"
 version = "0.1.0"
 edition = "2021"
-license = "MIT"
+license-file = "../LICENSE"
 description = "Symmetry normalization of Exp-Minus-Log (EML) computation graphs, with evolutionary search and exact Bernstein bounds"
 
 [dependencies]

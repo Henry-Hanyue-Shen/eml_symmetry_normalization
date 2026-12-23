@@ -6,7 +6,7 @@ Henry H. Shen and Xinling Liao. *Pareto-Preserving Symmetry Normalization for EM
 - [`numerics/`](numerics/) — Rust programs and reproduction scripts.
 - [`data/`](data/) — Original runs, figure and number map.
 
-All three theorems of the letter are formalized in Lean 4, and [`CLAIM_MAP.md`](lean/CLAIM_MAP.md) records the coverage of Online Resource 1. This repository was made with the assistance of large language models. Released under the MIT License ([`LICENSE`](LICENSE)). The optimizer's upstream notice is in [`numerics/NOTICE`](numerics/NOTICE).
+All three theorems of the letter are formalized in Lean 4, and [`CLAIM_MAP.md`](lean/CLAIM_MAP.md) records the coverage of Online Resource 1. This repository was made with the assistance of large language models. Released under the MIT + NO CLAUDE License (MITNC-1.0) ([`LICENSE`](LICENSE)). The optimizer's upstream notice is in [`numerics/NOTICE`](numerics/NOTICE).
 
 ## Quick start
 
